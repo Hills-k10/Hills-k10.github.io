@@ -1,0 +1,886 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Yakubu Hillary | Data Analyst</title>
+<meta name="description" content="Yakubu Hillary's data analytics portfolio featuring business analytics, SQL, Excel, Power BI and public health projects.">
+
+<style>
+:root {
+    --bg: #080f1e;
+    --panel: #111c30;
+    --panel2: #17243b;
+    --blue: #60a5fa;
+    --cyan: #38bdf8;
+    --white: #f1f5f9;
+    --muted: #a6b4c8;
+    --border: #263750;
+    --green: #34d399;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+    width: 90%;
+    max-width: 1120px;
+    margin: auto;
+}
+
+header {
+    background: rgba(8,15,30,.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--blue);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 26px;
+}
+
+nav a:hover { color: var(--blue); }
+
+.hero {
+    padding: 110px 0 100px;
+    background:
+      radial-gradient(ellipse at 85% 20%, #1d4770 0%, transparent 42%),
+      linear-gradient(135deg, #080f1e, #101d35);
+}
+
+.eyebrow {
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(43px, 7vw, 76px);
+    line-height: 1.12;
+    margin: 22px 0;
+}
+
+.hero h1 span { color: var(--blue); }
+
+.hero p {
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.button {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 13px 23px;
+    border-radius: 7px;
+    margin: 5px 8px 5px 0;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.button.outline {
+    background: transparent;
+    border: 1px solid var(--blue);
+    color: var(--blue);
+}
+
+section { padding: 85px 0; }
+
+.section-heading { margin-bottom: 35px; }
+
+.section-heading h2 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 720px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.about-text {
+    color: var(--muted);
+}
+
+.about-text p { margin-bottom: 16px; }
+
+.profile-card {
+    background: var(--panel);
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.profile-card h3 {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.profile-card p {
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 35px;
+}
+
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 23px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 32px;
+    color: var(--blue);
+}
+
+.stat span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.skill {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 10px;
+}
+
+.skill h3 {
+    color: var(--blue);
+    margin-bottom: 8px;
+}
+
+.skill p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.project-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+.project {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 30px;
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.status {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.project h3 {
+    color: var(--white);
+    font-size: 25px;
+    margin: 13px 0;
+}
+
+.project-intro {
+    color: var(--muted);
+    max-width: 850px;
+    margin-bottom: 22px;
+}
+
+.project-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin: 22px 0;
+}
+
+.project-stat {
+    background: var(--panel2);
+    padding: 17px;
+    border-radius: 8px;
+    border-left: 3px solid var(--blue);
+}
+
+.project-stat strong {
+    display: block;
+    font-size: 25px;
+    color: var(--blue);
+}
+
+.project-stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.project h4 {
+    color: var(--cyan);
+    margin: 20px 0 10px;
+}
+
+.project ul {
+    padding-left: 22px;
+    color: var(--muted);
+}
+
+.project li { margin-bottom: 7px; }
+
+.tags {
+    margin-top: 20px;
+}
+
+.tag {
+    display: inline-block;
+    background: #203858;
+    color: #a9d1ff;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    margin: 3px;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.contact-box {
+    background: linear-gradient(120deg, #142743, #101b2d);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 38px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-box a { color: var(--blue); }
+
+footer {
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width: 750px) {
+    nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        font-size: 13px;
+    }
+
+    .about-grid { grid-template-columns: 1fr; }
+
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .project-stats { grid-template-columns: repeat(2, 1fr); }
+
+    section { padding: 60px 0; }
+
+    .hero { padding: 75px 0; }
+}
+
+@media(max-width: 450px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .project-stats { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+    <a href="#home" class="logo">HILLARY.</a>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+<div class="container">
+
+    <div class="eyebrow">Data Analytics Portfolio</div>
+
+    <h1>
+        Turning Data Into<br>
+        <span>Meaningful Insights.</span>
+    </h1>
+
+    <p>
+        Hello, I'm Yakubu Hillary, an aspiring Data Analyst
+        with practical project experience in SQL, Excel,
+        PostgreSQL and Power BI. I enjoy transforming
+        complex datasets into understandable insights
+        that support better decisions.
+    </p>
+
+    <a href="#projects" class="button">Explore My Work</a>
+    <a href="#contact" class="button outline">Contact Me</a>
+
+</div>
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>About Me</h2>
+        <p>My background, interests and professional direction.</p>
+    </div>
+
+    <div class="about-grid">
+
+        <div class="about-text">
+            <p>
+                I am Yakubu Hillary, an International Relations
+                graduate from Ahmadu Bello University, Zaria,
+                Nigeria, with a strong interest in data analytics,
+                research and evidence-based decision-making.
+            </p>
+
+            <p>
+                My journey into data analytics has involved
+                working on practical projects involving business
+                performance, customer and rental activity,
+                sales profitability and public health indicators.
+            </p>
+
+            <p>
+                Through these projects, I have applied SQL,
+                PostgreSQL, Microsoft Excel and Power BI to
+                explore datasets, investigate questions,
+                identify patterns and communicate findings.
+            </p>
+
+            <p>
+                I am particularly interested in using data
+                to support business decisions and contribute
+                to public health and social development.
+            </p>
+        </div>
+
+        <div class="profile-card">
+            <h3>Professional Profile</h3>
+            <p><strong>Education:</strong> BSc International Studies</p>
+            <p><strong>Institution:</strong> Ahmadu Bello University</p>
+            <p><strong>Location:</strong> Nigeria</p>
+            <p><strong>Career interest:</strong> Data Analytics</p>
+            <p><strong>Focus:</strong> Business and Public Health Analytics</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Technical Skills</h2>
+        <p>
+            Tools and techniques applied in my practical
+            data analytics projects.
+        </p>
+    </div>
+
+    <div class="skills-grid">
+
+        <div class="skill">
+            <h3>Microsoft Excel</h3>
+            <p>
+                Data cleaning, validation, formulas,
+                PivotTables and charts.
+            </p>
+        </div>
+
+        <div class="skill">
+            <h3>SQL</h3>
+            <p>
+                Data querying, filtering, joins,
+                aggregation and analytical queries.
+            </p>
+        </div>
+
+        <div class="skill">
+            <h3>Power BI</h3>
+            <p>
+                Data modelling, DAX measures,
+                dashboards and visual reporting.
+            </p>
+        </div>
+
+        <div class="skill">
+            <h3>PostgreSQL</h3>
+            <p>
+                Relational database management,
+                database exploration and SQL analysis.
+            </p>
+        </div>
+
+        <div class="skill">
+            <h3>PowerPoint</h3>
+            <p>
+                Analytical presentations,
+                communicating findings and recommendations.
+            </p>
+        </div>
+
+        <div class="skill">
+            <h3>Data Analysis</h3>
+            <p>
+                Exploratory analysis, identifying patterns,
+                interpreting results and reporting insights.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Featured Projects</h2>
+        <p>
+            Three completed projects demonstrating practical
+            applications of data analytics across business
+            and public health.
+        </p>
+    </div>
+
+    <div class="project-list">
+
+
+        <!-- DVD RENTALS -->
+
+        <article class="project">
+
+            <div class="project-top">
+                <span class="status">COMPLETED PROJECT</span>
+                <span class="tag">Business Analytics</span>
+            </div>
+
+            <h3>01. DVD Rentals Data Analysis</h3>
+
+            <p class="project-intro">
+                An analysis of a DVD rental database using
+                PostgreSQL and Power BI to investigate film
+                availability, rental activity, customer behaviour,
+                store performance and movie popularity.
+            </p>
+
+            <div class="project-stats">
+
+                <div class="project-stat">
+                    <strong>17</strong>
+                    <span>Report pages</span>
+                </div>
+
+                <div class="project-stat">
+                    <strong>17</strong>
+                    <span>Analytical questions completed</span>
+                </div>
+
+                <div class="project-stat">
+                    <strong>100%</strong>
+                    <span>Questions completed</span>
+                </div>
+
+            </div>
+
+            <h4>Key areas investigated</h4>
+
+            <ul>
+                <li>Film rental counts and rental frequency.</li>
+                <li>Films with no recorded rentals.</li>
+                <li>Movies available in both stores.</li>
+                <li>Movies exclusive to Store 1.</li>
+                <li>Most rented movies and film ratings.</li>
+                <li>Actor participation and movie appearances.</li>
+                <li>Store revenue and customer payment performance.</li>
+            </ul>
+
+            <h4>Analytical approach</h4>
+
+            <p class="project-intro">
+                Used SQL queries to investigate the relational
+                database, followed by Power BI measures,
+                tables, charts and visual reports to present
+                findings across the analytical questions.
+            </p>
+
+            <div class="tags">
+                <span class="tag">SQL</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Power BI</span>
+                <span class="tag">DAX</span>
+                <span class="tag">Data Visualization</span>
+            </div>
+
+            <p class="note">
+                Note: 100% refers to completion of the 17
+                assigned analytical questions, not a business
+                improvement percentage.
+            </p>
+
+        </article>
+
+
+        <!-- INTERNATIONAL BREWERIES -->
+
+        <article class="project">
+
+            <div class="project-top">
+                <span class="status">COMPLETED PROJECT</span>
+                <span class="tag">Sales & Profitability Analytics</span>
+            </div>
+
+            <h3>02. International Breweries Sales Analysis</h3>
+
+            <p class="project-intro">
+                An exploratory analysis of sales transactions
+                covering five West African countries and seven
+                beer brands between 2017 and 2019. The project
+                investigated sales distribution, profitability,
+                brand performance and consumer preferences.
+            </p>
+
+            <div class="project-stats">
+
+                <div class="project-stat">
+                    <strong>1,047</strong>
+                    <span>Sales records analysed</span>
+                </div>
+
+                <div class="project-stat">
+                    <strong>5</strong>
+                    <span>Countries covered</span>
+                </div>
+
+                <div class="project-stat">
+                    <strong>7</strong>
+                    <span>Beer brands analysed</span>
+                </div>
+
+                <div class="project-stat">
+                    <strong>3</strong>
+                    <span>Years covered</span>
+                </div>
+
+                <div class="project-stat">
+                    <strong>20</strong>
+                    <span>Analytical questions</span>
+                </div>
+
+                <div class="project-stat">
+                    <strong>100%</strong>
+                    <span>Questions completed</span>
+                </div>
+
+            </div>
+
+            <h4>Key areas investigated</h4>
+
+            <ul>
+                <li>Anglophone and Francophone profit comparison.</li>
+                <li>Country with the highest profit in 2019.</li>
+                <li>Year with the highest profit.</li>
+                <li>Monthly and quarterly profit comparisons.</li>
+                <li>Brand profitability and consumer preferences.</li>
+                <li>Beer consumption across countries.</li>
+                <li>Budweiser consumption across Nigerian regions.</li>
+                <li>Sales representative performance in Senegal.</li>
+            </ul>
+
+            <h4>Analytical approach</h4>
+
+            <p class="project-intro">
+                Used PostgreSQL and SQL to investigate
+                sales and profitability questions, then
+                translated the results into Power BI
+                visualisations and analytical reports.
+            </p>
+
+            <div class="tags">
+                <span class="tag">SQL</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Power BI</span>
+                <span class="tag">DAX</span>
+                <span class="tag">Business Intelligence</span>
+            </div>
+
+            <p class="note">
+                Note: 100% represents completion of the
+                20 analytical questions. Exact profit
+                contribution percentages will be added
+                when verified against the underlying results.
+            </p>
+
+        </article>
+
+
+        <!-- PUBLIC HEALTH -->
+
+        <article class="project">
+
+            <div class="project-top">
+                <span class="status">COMPLETED PROJECT</span>
+                <span class="tag">Public Health Analytics</span>
+            </div>
+
+            <h3>03. Global Disease Burden Analysis</h3>
+
+            <p class="project-intro">
+                A global public health data analysis project
+                examining disease indicators, data quality,
+                geographic representation and disease-data
+                coverage to support a more transparent
+                approach to international health funding reviews.
+            </p>
+
+            <div class="project-stats">
+
+                <div class="project-stat">
+                    <strong>198</strong>
+                    <span>Country and territory records</span>
+                </div>
+
+                <div class="project-stat">
+                    <strong>0</strong>
+                    <span>Reported duplicate country records</span>
+                </div>
+
+                <div class="project-stat">
+                    <strong>0</strong>
+                    <span>Missing values in specified core fields</span>
+                </div>
+
+                <div class="project-stat">
+                    <strong>39.4%</strong>
+                    <span>Missing HIV prevalence records in 2024</span>
+                </div>
+
+                <div class="project-stat">
+                    <strong>47.0%</strong>
+                    <span>Missing malaria incidence records in 2024</span>
+                </div>
+
+                <div class="project-stat">
+                    <strong>97.5%</strong>
+                    <span>Diabetes data availability in 2024</span>
+                </div>
+
+            </div>
+
+            <h4>Additional findings</h4>
+
+            <ul>
+                <li>35 countries had missing TB estimates.</li>
+                <li>Diabetes prevalence ranged from 1.5% to 31.4%.</li>
+                <li>Mean reported diabetes prevalence was approximately 9.94%.</li>
+                <li>Africa contributed 54 country records.</li>
+                <li>Asia contributed 50 country records.</li>
+            </ul>
+
+            <h4>Analytical approach</h4>
+
+            <p class="project-intro">
+                Applied Excel for data validation and cleaning,
+                SQL for data analysis and PowerPoint for
+                communicating findings and recommendations.
+                The proposed Country Combined Disease Burden
+                Index (CCDBI) provided a transparent screening
+                framework using four disease indicators.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Microsoft Excel</span>
+                <span class="tag">SQL</span>
+                <span class="tag">PowerPoint</span>
+                <span class="tag">Data Validation</span>
+                <span class="tag">Public Health</span>
+            </div>
+
+            <p class="note">
+                Important: The CCDBI was proposed as a screening
+                framework but was not calculated in the submitted
+                presentation. Missing disease observations were
+                retained as missing, not treated as zero.
+            </p>
+
+        </article>
+
+    </div>
+</div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Let's Connect</h2>
+        <p>
+            Open to data analytics opportunities,
+            internships, research collaborations and
+            professional networking.
+        </p>
+    </div>
+
+    <div class="contact-box">
+
+        <p>
+            I welcome opportunities to apply my analytical
+            skills, contribute to meaningful projects and
+            continue growing as a data professional.
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            <a href="mailto:yakubu.hillary1@gmail.com">
+                yakubu.hillary1@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <strong>GitHub:</strong>
+            <a href="https://github.com/Hills-k10"
+               target="_blank"
+               rel="noopener noreferrer">
+                github.com/Hills-k10
+            </a>
+        </p>
+
+        <p>
+            <strong>LinkedIn:</strong>
+            <a href="https://www.linkedin.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                linkedin.com/in/hillary-yakubu-167585339
+            </a>
+        </p>
+
+    </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Yakubu Hillary | Data Analytics Portfolio</p>
+        <p>Designed and developed with HTML and CSS.</p>
+    </div>
+</footer>
+
+</body>
+</html>
